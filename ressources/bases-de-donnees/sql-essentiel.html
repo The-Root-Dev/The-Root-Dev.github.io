@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Apprends les commandes SQL essentielles : SELECT, WHERE, INSERT, UPDATE et DELETE, avec des exemples simples et les précautions à connaître.">
+<link rel="canonical" href="https://the-root-dev.github.io/ressources/bases-de-donnees/sql-essentiel.html">
+<title>SQL : les commandes essentielles — The Root Dev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<a class="guide-skip" href="#guide-content">Aller au contenu</a>
+<header class="topbar"><div class="container nav">
+<a class="logo" href="../../index.html">The Root <span>Dev</span></a>
+<a class="btn" href="index.html" aria-label="Retour à la collection Bases de données">Bases de données</a>
+</div></header>
+<main id="guide-content">
+<header class="guide-hero">
+<div class="container">
+<nav class="guide-breadcrumb" aria-label="Fil d’Ariane">
+<a href="../../index.html#ressources">Ressources</a><span aria-hidden="true">/</span><a href="index.html">Bases de données</a>
+</nav>
+<p class="guide-kicker">FICHE PRATIQUE · BASES DE DONNÉES</p>
+<h1>SQL : les commandes essentielles</h1>
+<p class="guide-lead">Les bases pour lire, ajouter, modifier et supprimer des données dans une base de données.</p>
+<div class="guide-tags"><span class="chip">SQL</span><span class="chip">Débutant</span><span class="guide-reading-time">Lecture : 5 min</span></div>
+<a class="btn primary guide-start" href="#comprendre">Commencer la lecture <span aria-hidden="true">↓</span></a>
+</div>
+</header>
+
+<div class="container guide-layout">
+<nav class="guide-toc" aria-label="Sommaire de la fiche">
+<h2>Dans cette fiche</h2>
+<ol>
+<li><a href="#comprendre">Comprendre SQL</a></li>
+<li><a href="#lire">Lire avec SELECT</a></li>
+<li><a href="#ajouter-modifier">Ajouter et modifier</a></li>
+<li><a href="#supprimer">Supprimer des données</a></li>
+<li><a href="#recapitulatif">Récapitulatif</a></li>
+</ol>
+</nav>
+
+<article class="guide-article">
+<p class="guide-intro">SQL (Structured Query Language) est le langage utilisé pour interroger et modifier les données de la plupart des bases relationnelles.</p>
+
+<section id="comprendre">
+<p class="guide-section-label">01 · LES FONDAMENTAUX</p>
+<h2>Comprendre une base de données</h2>
+<p>Une base de données organise les informations dans des <strong>tables</strong>. Chaque table contient des colonnes (les propriétés) et des lignes (les enregistrements), un peu comme une feuille de calcul.</p>
+<div class="guide-table-wrap">
+<table class="guide-table">
+<caption>Exemple d’une table <code>utilisateurs</code></caption>
+<thead><tr><th scope="col">id</th><th scope="col">nom</th><th scope="col">age</th></tr></thead>
+<tbody><tr><td>1</td><td>Alex</td><td>17</td></tr><tr><td>2</td><td>Sara</td><td>22</td></tr><tr><td>3</td><td>Karim</td><td>30</td></tr></tbody>
+</table>
+</div>
+<p>SQL permet de lire, ajouter, modifier ou supprimer les informations de ces tables.</p>
+</section>
+
+<section id="lire">
+<p class="guide-section-label">02 · INTERROGER</p>
+<h2>Lire des données avec SELECT</h2>
+<p><code>SELECT</code> choisit les colonnes à lire, <code>FROM</code> indique la table et <code>WHERE</code> filtre les lignes retournées.</p>
+<pre class="guide-code"><code><span class="sql-comment">-- Toutes les colonnes et toutes les lignes</span>
+<span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> utilisateurs;
+
+<span class="sql-comment">-- Les noms des personnes âgées de plus de 18 ans</span>
+<span class="sql-keyword">SELECT</span> nom
+<span class="sql-keyword">FROM</span> utilisateurs
+<span class="sql-keyword">WHERE</span> age &gt; 18;</code></pre>
+<p>L’astérisque <code>*</code> signifie « toutes les colonnes ». La seconde requête renvoie Sara et Karim.</p>
+</section>
+
+<section id="ajouter-modifier">
+<p class="guide-section-label">03 · ÉCRIRE</p>
+<h2>Ajouter et modifier des données</h2>
+<p><code>INSERT INTO</code> ajoute un enregistrement. <code>UPDATE</code> modifie ceux qui correspondent à la condition définie par <code>WHERE</code>.</p>
+<pre class="guide-code"><code><span class="sql-comment">-- Ajouter un utilisateur</span>
+<span class="sql-keyword">INSERT INTO</span> utilisateurs (nom, age)
+<span class="sql-keyword">VALUES</span> ('Léa', 20);
+
+<span class="sql-comment">-- Passer Alex à 18 ans</span>
+<span class="sql-keyword">UPDATE</span> utilisateurs
+<span class="sql-keyword">SET</span> age = 18
+<span class="sql-keyword">WHERE</span> nom = 'Alex';</code></pre>
+<aside class="guide-note guide-warning"><strong>Attention :</strong> sans <code>WHERE</code>, <code>UPDATE</code> modifie toutes les lignes de la table. Vérifie toujours quelles lignes sont ciblées.</aside>
+</section>
+
+<section id="supprimer">
+<p class="guide-section-label">04 · SUPPRIMER</p>
+<h2>Supprimer des données avec DELETE</h2>
+<p><code>DELETE FROM</code> supprime les lignes qui répondent à la condition indiquée.</p>
+<pre class="guide-code"><code><span class="sql-comment">-- Supprimer l’utilisateur nommé Karim</span>
+<span class="sql-keyword">DELETE FROM</span> utilisateurs
+<span class="sql-keyword">WHERE</span> nom = 'Karim';</code></pre>
+<aside class="guide-note guide-warning"><strong>Attention :</strong> sans <code>WHERE</code>, <code>DELETE</code> supprime toutes les lignes de la table. Avant une suppression ou une mise à jour, contrôle les lignes visées avec un <code>SELECT</code>.</aside>
+</section>
+
+<section id="recapitulatif">
+<p class="guide-section-label">05 · À RETENIR</p>
+<h2>Récapitulatif des commandes</h2>
+<div class="guide-table-wrap">
+<table class="guide-table guide-summary">
+<thead><tr><th scope="col">Commande</th><th scope="col">Utilité</th><th scope="col">Exemple</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>SELECT</code></th><td>Lire des données</td><td><code>SELECT nom FROM utilisateurs;</code></td></tr>
+<tr><th scope="row"><code>INSERT</code></th><td>Ajouter une ligne</td><td><code>INSERT INTO ... VALUES ...;</code></td></tr>
+<tr><th scope="row"><code>UPDATE</code></th><td>Modifier des lignes</td><td><code>UPDATE ... SET ... WHERE ...;</code></td></tr>
+<tr><th scope="row"><code>DELETE</code></th><td>Supprimer des lignes</td><td><code>DELETE FROM ... WHERE ...;</code></td></tr>
+<tr><th scope="row"><code>WHERE</code></th><td>Filtrer les lignes concernées</td><td><code>WHERE age &gt; 18;</code></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<aside class="guide-next">
+<div><p class="guide-section-label">POUR ALLER PLUS LOIN</p><h2>Découvre les autres fiches</h2><p>Retrouve cette fiche et les prochaines ressources dans la collection Bases de données.</p></div>
+<a class="btn primary" href="index.html">Voir la collection <span aria-hidden="true">→</span></a>
+</aside>
+</article>
+</div>
+</main>
+<footer class="footer"><div class="container footer-in"><span>The Root Dev</span><a href="../../index.html#ressources">Toutes les ressources</a><a href="https://www.tiktok.com/@therootdev" target="_blank" rel="noreferrer">TikTok · @therootdev ↗</a></div></footer>
+</body>
+</html>

@@ -6,7 +6,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 const translations={
   fr:{
-    navAbout:"À propos",navProjects:"Projets",navServices:"Services",navSkills:"Compétences",navContact:"Contact",
+    navAbout:"À propos",navProjects:"Projets",navServices:"Services",navResources:"Ressources",navSkills:"Compétences",navContact:"Contact",
     eyebrow:"Développeur mobile, web & backend · Lomé, Togo",
     lead:"Je transforme vos idées en applications mobiles, sites web et API fiables, rapides et faciles à utiliser.",
     viewProjects:"Voir mes projets ↗",whatsapp:"Me contacter sur WhatsApp",
@@ -41,6 +41,21 @@ const translations={
     rootSecretRole4:"Tests, corrections et publication",
     sharedPreferencesChip:"SharedPreferences",developmentChip:"Développement",viewProject:"VOIR LE PROJET ",
     servicesTitle:"Services",
+    resourcesTitle:"Ressources & Cheat Sheets",
+    badgeSystem:"Système",badgeNetwork:"Réseau",badgeBackend:"Backend",badgeSecurity:"Sécurité",
+    domainSystemTitle:"Linux & Administration système",
+    domainSystemDesc:"Commandes Linux, scripts Bash et notions essentielles d’administration système.",
+    domainNetworkTitle:"Réseaux & Protocoles",
+    domainNetworkDesc:"Fiches sur les réseaux, le modèle OSI, TCP/IP, DNS et les protocoles web.",
+    domainDatabaseTitle:"Bases de données",
+    domainDatabaseDesc:"Fiches SQL, requêtes, jointures et bonnes pratiques de modélisation.",
+    domainSecurityTitle:"Cybersécurité Web",
+    domainSecurityDesc:"Guides pour comprendre et prévenir les vulnérabilités courantes du Web.",
+    domainExplore:"Explorer les ressources",
+    domainSystemActionLabel:"Explorer les ressources du domaine système",
+    domainNetworkActionLabel:"Explorer les ressources du domaine réseau",
+    domainDatabaseActionLabel:"Explorer les ressources du domaine bases de données",
+    domainSecurityActionLabel:"Explorer les ressources du domaine sécurité",
     mobileServiceTitle:"Applications mobiles",mobileServiceDesc:"Conception et développement d’applications mobiles pour iOS et Android, adaptées aux besoins de votre activité et pensées pour offrir une expérience fluide et intuitive.",
     apiServiceTitle:"API & backend",apiServiceDesc:"Conception et développement d’API avec FastAPI, intégrées à des bases de données PostgreSQL.",
     webServiceTitle:"Sites vitrines & landing pages",webServiceDesc:"Création de sites vitrines et de landing pages pour présenter une activité ou un projet.",
@@ -52,12 +67,27 @@ const translations={
     footer:"PORTFOLIO PERSONNEL",backToTop:"RETOUR EN HAUT ↑"
   },
   en:{
-    navAbout:"About",navProjects:"Projects",navServices:"Services",navSkills:"Skills",navContact:"Contact",
+    navAbout:"About",navProjects:"Projects",navServices:"Services",navResources:"Resources",navSkills:"Skills",navContact:"Contact",
     eyebrow:"Mobile, web & backend developer · Lomé, Togo",
     lead:"I turn your ideas into reliable, fast and easy-to-use mobile apps, websites and APIs.",
     viewProjects:"View my projects ↗",whatsapp:"Contact me on WhatsApp",
     aboutTitle:"Naturally curious.<br>Passionate creator.",
     aboutDesc:"A versatile profile spanning software, mobile and creative technologies.",
+    resourcesTitle:"Resources & Cheat Sheets",
+    badgeSystem:"System",badgeNetwork:"Network",badgeBackend:"Backend",badgeSecurity:"Security",
+    domainSystemTitle:"Linux & System Administration",
+    domainSystemDesc:"Linux commands, Bash scripts and the essentials of system administration.",
+    domainNetworkTitle:"Networks & Protocols",
+    domainNetworkDesc:"Resources on networking, the OSI model, TCP/IP, DNS and web protocols.",
+    domainDatabaseTitle:"Databases",
+    domainDatabaseDesc:"SQL guides, queries, joins and database modeling best practices.",
+    domainSecurityTitle:"Web Cybersecurity",
+    domainSecurityDesc:"Guides to understanding and preventing common web vulnerabilities.",
+    domainExplore:"Explore resources",
+    domainSystemActionLabel:"Explore system administration resources",
+    domainNetworkActionLabel:"Explore networking resources",
+    domainDatabaseActionLabel:"Explore database resources",
+    domainSecurityActionLabel:"Explore cybersecurity resources",
     splashName:"Obed ATCHON",splashRole:"Mobile, web & backend development",
     projectsTitle:"From code to real-world use.",
     projectsDesc:"A selection of personal projects.",
@@ -105,13 +135,13 @@ const savedLang=localStorage.getItem('obed-language') || 'fr';
 function applyLanguage(lang){
   document.documentElement.lang=lang;
   document.title=lang==='fr'
-    ? 'Atchon Obed — Développeur logiciel'
-    : 'Atchon Obed — Software Developer';
+    ? 'Obed Atchon — Développeur & Ressources Tech | The Root Dev'
+    : 'Obed Atchon — Developer & Tech Resources | The Root Dev';
   const description=document.querySelector('meta[name="description"]');
   if(description){
     description.content=lang==='fr'
-      ? 'Portfolio de Atchon Obed — développeur mobile, web et backend.'
-      : 'Portfolio of Atchon Obed — mobile, web and backend developer.';
+      ? 'Portfolio d’Obed Atchon : projets, services et ressources tech, fiches pratiques et cheat sheets pour développeurs.'
+      : 'Obed Atchon’s portfolio: projects, services, tech resources, practical guides and developer cheat sheets.';
   }
   document.querySelectorAll('[data-i18n]').forEach(element=>{
     const key=element.dataset.i18n;
